@@ -1,0 +1,113 @@
+:root {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --btn-bg: #2a2a2a;
+    --btn-active: #ffeb3b;
+    --glow-color: rgba(255, 235, 59, 0.5);
+    --transition-speed: 0.3s;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    transition: background-color var(--transition-speed) ease;
+}
+
+body.light-on {
+    --bg-color: #f0f0f0;
+    --text-color: #121212;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+}
+
+.flashlight-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The beam effect */
+.light-beam {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 235, 59, 0.8) 0%, rgba(255, 235, 59, 0) 70%);
+    opacity: 0;
+    transition: all 0.4s ease-out;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body.light-on .light-beam {
+    width: 200vmax;
+    height: 200vmax;
+    opacity: 1;
+}
+
+/* The button */
+.flashlight-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: none;
+    background: var(--btn-bg);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.flashlight-btn:hover {
+    transform: scale(1.05);
+}
+
+.flashlight-btn:active {
+    transform: scale(0.95);
+}
+
+.btn-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+.flashlight-btn svg {
+    width: 32px;
+    height: 32px;
+    transition: stroke 0.3s;
+}
+
+/* Active State for Button */
+body.light-on .flashlight-btn {
+    background-color: var(--btn-active);
+    color: #333;
+    box-shadow: 0 0 20px var(--glow-color), 0 0 60px var(--glow-color);
+}
+
+body.light-on .flashlight-btn svg {
+    stroke: #333;
+}
